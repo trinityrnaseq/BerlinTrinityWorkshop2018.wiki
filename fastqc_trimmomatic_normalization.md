@@ -79,5 +79,5 @@ Large rna-seq data sets will have a large excess of reads corresponding to moder
 
 Even with this small 2M set of paired reads, ~40% of the reads were removed as 'excess'.  Note, this process only impacts the moderately and highly expressed transcripts. Any reads corresponding to lowly expressed transcripts should continue to exist in the normalized read sets.
 
-Also note that normalization, like quality trimming, is - for the sake of convenience - integrated into Trinity itself, and normalization is on by default.  To turn it off, you would use --no_normalize_reads with Trinity (but best to leave it on in most circumstances).
+Also note that normalization, like quality trimming, is - for the sake of convenience - integrated into Trinity itself, and normalization is on by default.  To turn it off, you would use '--no_normalize_reads' with Trinity (but best to leave it on in most circumstances).
 
