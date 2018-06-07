@@ -72,7 +72,7 @@ For convenience, we'll use a pre-set TRINITY_HOME environmental variable that po
 
 .
 
-    /usr/local/src/trinityrnaseq-Trinity-v2.4.0
+    /usr/local/src/trinityrnaseq-Trinity-v2.6.6
 
 
 
