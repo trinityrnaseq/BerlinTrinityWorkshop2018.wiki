@@ -93,7 +93,7 @@ First build a bowtie2 index for the Trinity assembly:
 Next align the reads to the Trinity assembly and generate a readname-sorted bam file:
 
     % bowtie2 --local --no-unal -x Trinity.fasta -q -1 left.100k.fastq -2 right.100k.fastq \
-            | samtools view -Sb - | samtools sort -no - - > bowtie2.nameSorted.bam
+            | samtools view -Sb - | samtools sort -o bowtie2.coordSorted.bam
 
 .
 
@@ -125,7 +125,7 @@ Generally, in a high quality assembly, you would expect to see at least ~70% and
 
 Although we outline above several of the reasons for why the contig N50 statistic is not a useful metric of assembly quality, below we describe the use of an alternative statistic - the ExN50 value, which we assert is more useful in assessing the quality of the transcriptome assembly. The ExN50 indicates the N50 contig statistic (as earlier) but restricted to the top most highly expressed transcripts.  Compute it like so:
 
-    % $TRINITY_HOME/util/misc/contig_ExN50_statistic.pl Trinity_trans.TMM.EXPR.matrix \
+    % $TRINITY_HOME/util/misc/contig_ExN50_statistic.pl Trinity_trans.isoform.TMM.EXPR.matrix \
          Trinity.fasta > ExN50.stats
 
 View the contents of the above output file:
@@ -134,40 +134,39 @@ View the contents of the above output file:
 
 .
 
-    #E    min_expr    E-N50  num_transcripts
-    E3    320852.974  290    1
-    E5    20156.591   290    2
-    E6    20156.591   290    3
-    E7    20156.591   415    4
-    E8    20156.591   427    5
-    E9    14609.172   610    6
-    E10   9892.739    801    7
-    ...
-    E79   151.033     1716   1030
-    E80   149.749     1757   1107
-    E81   139.449     1780   1189
-    E82   133.932     1801   1278
-    E83   118.854     1819   1375
-    E84   101.459     1848   1481
-    E85   93.910      1860   1596
-    E86   87.649      1897   1722
-    E87   80.252      1920   1860
-    E88   72.408      1939   2011
-    E89   65.075      1984   2178
-    E90   57.569      2008   2361
-    E91   51.728      2022   2565
-    E92   47.303      2043   2794
-    E93   41.027      2091   3053
-    E94   35.334      2132   3350
-    E95   30.830      2166   3695
-    E96   25.734      2220   4107
-    E97   20.764      2245   4613
-    E98   14.500      2234   5273
-    E99   12.416      2152   6181
-    E100  0.037       2066   7704
+```
+Ex   ExN50  num_transcripts
+3    290    1
+5    427    2
+6    290    3
+7    415    4
+8    427    5
+9    610    6
+10   801    7
+11   610    9
+12   610    10
+...
+84   1859   1583
+85   1897   1708
+86   1920   1846
+87   1938   1997
+88   1984   2163
+89   2002   2347
+90   2017   2550
+91   2042   2779
+92   2081   3037
+93   2132   3335
+94   2168   3680
+95   2219   4091
+96   2245   4599
+97   2235   5261
+98   2152   6173
+99   2066   7705
+100  2065   7719
+```
 
 
-The N50 based on all expressed transcript contigs (E100) is 2066, but we find the peak N50 at E97 of 2245.  The peak ExN50 can vary considerably depending on the assembly, and it can often be an indicator of the quality of the assembly.
+The N50 based on all expressed transcript contigs (E100) is 2065, but we find the peak N50 at E96 of 2245.  The peak ExN50 can vary considerably depending on the assembly, and it can often be an indicator of the quality of the assembly.
 
 
 Try plotting the ExN50 statistics:
@@ -194,11 +193,9 @@ Every assembled transcript is only as valid as the reads that support it.  If yo
 
 Try setting up IGV on your machine by visiting [the IGV website](http://software.broadinstitute.org/software/igv/download) and clicking on oen of the Java Web Start icons in the middle of the page.  For most of you, the 'Launch with 2GB' webstart button should be appropriate.
 
-Let's aim to view the earlier bowtie2-aligned reads to our Trinity assembly within IGV. IGV (like most other tools that view or otherwise analyze bam files) require a coordinate-sorted bam file (as opposed to the earlier name-sorted version).  Make a coordinate-sorted version like so:
+Let's aim to view the earlier bowtie2-aligned reads to our Trinity assembly within IGV. IGV (like most other tools that view or otherwise analyze bam files) require a coordinate-sorted bam file, like we generated earlier as 'bowtie2.coordSorted.bam'.
 
-    %  samtools sort bowtie2.nameSorted.bam -o bowtie2.coordSorted.bam
-
-and then index the bam file (generating a corresponding .bai file):
+First, index the bam file (generating a corresponding .bai file):
 
     %  samtools index  bowtie2.coordSorted.bam
 
@@ -206,19 +203,18 @@ also index the fasta file (generating a corresponding .fai file) using a differe
 
     % samtools faidx Trinity.fasta
 
-Download the following data files from your apache link for viewing locally in IGV:
+We'll access the following data files from your apache link for viewing in IGV according to their URLs:
 
 *  Trinity.fasta
 *  Trinity.fasta.fai
 *  bowtie2.coordSorted.bam
 *  bowtie2.coordSorted.bam.bai
 
->Note, if you do not find each of the files listed in your apache browser, try refreshing the page to get a fresh view.  Right-click each of the files and 'save as' to download them to your computer.
+>Note, if you do not find each of the files listed in your apache browser, try refreshing the page to get a fresh view.  
 
-Load in the 'Trinity.fasta' file as a 'genome' via the IGV 'Genomes'->'Load Genome from File' menu.
+Load in the 'Trinity.fasta' file as a 'genome' via the IGV 'Genomes'->'Load Genome from URL' menu.  Right-click the name of the file from within your Apache view in order to 'Copy Link Address' and paste it in to the IGV dialog.
 
-Load in the 'bowtie2.coordSorted.bam' file via the IGV 'File'->'Load from File' menu. (Again, be sure this is the coordinate-sorted version and NOT the name-sorted version.)
-
+Load in the 'bowtie2.coordSorted.bam' file via the IGV 'File'->'Load from URL' menu. 
 
 Take some time to familiarize yourself with IGV. Look at a few transcripts and consider the read support. View the reads as pairs to examine the paired-read linkages.
 
