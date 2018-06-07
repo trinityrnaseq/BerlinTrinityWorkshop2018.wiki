@@ -71,7 +71,7 @@ Large rna-seq data sets will have a large excess of reads corresponding to moder
 .
 
     1189570 / 1879312 = 63.30% reads selected during normalization.
-    1094 / 1879312 = 0.06% reads discarded as likely aberrant based on coverage profiles.
+    
     
     Normalization complete. See outputs: 
 	/home/training/workspace/insil_norm_ex/wt37_1.P.qtrim.normalized_K25_C50_pctSD200.fq
