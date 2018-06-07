@@ -5,7 +5,7 @@ To detect differentially expressed transcripts, we run sophisticated statistical
 Try running edgeR using our counts matrix:
 
     %  $TRINITY_HOME/Analysis/DifferentialExpression/run_DE_analysis.pl \
-          --matrix Trinity_trans.counts.matrix \
+          --matrix Trinity_trans.isoform.counts.matrix \
           --samples_file samples.txt \
           --method edgeR \
           --output edgeR_trans
@@ -30,24 +30,26 @@ Examine the contents of the edgeR_trans/ directory.
 
 The files '*.DE_results' contain the output from running EdgeR to identify differentially expressed transcripts in each of the pairwise sample comparisons.  Examine the format of one of the files, such as the results from comparing GSNO to wt37:
 
-    % head edgeR_trans/Trinity_trans.counts.matrix.GSNO_vs_wt37.edgeR.DE_results | column -t 
+    % head edgeR_trans/Trinity_trans.isoform.counts.matrix.GSNO_vs_wt37.edgeR.DE_results | column -t 
 
 .
 
-                               logFC                    logCPM             PValue            FDR
-    TRINITY_DN5022_c0_g2_i1  9.49707206927776   10.8064019152136  2.76394324232293e-290  2.11773331226783e-286
-    TRINITY_DN1623_c0_g1_i1  7.07626413415546   10.7248178757945  1.72659888876553e-263  6.61460034286075e-260
-    TRINITY_DN5038_c0_g1_i1  8.2143888197428    12.590824463825   8.16475148164346e-260  2.08527752841174e-256
-    TRINITY_DN611_c0_g1_i1   6.99748245283561   10.3886702337903  2.35164882236904e-251  4.50458331924789e-248
-    TRINITY_DN1196_c0_g1_i1  7.66693385377398   9.62429477927643  3.14625702637954e-240  4.82132426722401e-237
-    TRINITY_DN235_c0_g1_i1   -6.84340232453515  9.31940620686212  1.2712197490933e-233   1.62334761959215e-230
-    TRINITY_DN6470_c0_g1_i1  -7.52247429960845  7.02692650884081  1.5022536219591e-222   1.64432389306437e-219
-    TRINITY_DN348_c0_g1_i1   -8.34481183802738  7.20863899236057  5.99388275515287e-216  5.74064120874766e-213
-    TRINITY_DN2419_c0_g1_i1  7.87366689800258   8.47510448730953  4.70441688285631e-213  4.00502690627167e-210
+```
+sampleA                  sampleB  logFC  logCPM             PValue            FDR
+TRINITY_DN5022_c0_g2_i1  GSNO     wt37   -9.5075819664643   10.8166435091994  9.87443824426996e-288  7.34756949756127e-284
+TRINITY_DN5038_c0_g1_i1  GSNO     wt37   -8.21187460099066  12.5816482648014  1.00992647012296e-259  3.75743143209248e-256
+TRINITY_DN1623_c0_g1_i1  GSNO     wt37   -7.07554320850182  10.7239318847808  1.17961622484837e-258  2.92584144303223e-255
+TRINITY_DN611_c0_g1_i1   GSNO     wt37   -6.99643455559953  10.3874752873329  2.02830649279111e-248  3.77315715321467e-245
+TRINITY_DN1196_c0_g1_i1  GSNO     wt37   -7.66602375769727  9.6232736659079   3.11490051581025e-237  4.63559494762881e-234
+TRINITY_DN235_c0_g1_i1   GSNO     wt37   6.84406709707      9.31902523703732  7.27351259231494e-231  9.02036786656924e-228
+TRINITY_DN6470_c0_g1_i1  GSNO     wt37   7.52351913595771   7.02674868530741  1.19932467860986e-224  1.27488213336228e-221
+TRINITY_DN348_c0_g1_i1   GSNO     wt37   8.34586872692435   7.20846507981453  3.35967571014985e-216  3.12491836990313e-213
+TRINITY_DN2419_c0_g1_i1  GSNO     wt37   -7.87354118991312  8.47472826500118  1.16101509236986e-215  9.59901478036016e-213
+```
 
 These data include the log fold change (logFC), log counts per million (logCPM), P- value from an exact test, and false discovery rate (FDR).
 
-The EdgeR analysis above generated both MA and Volcano plots based on these data (eg. 'edgeR_trans/Trinity_trans.counts.matrix.GSNO_vs_wt37.edgeR.DE_results.MA_n_Volcano.pdf').  View these in your browser.
+The EdgeR analysis above generated both MA and Volcano plots based on these data (eg. 'edgeR_trans/Trinity_trans.isoform.counts.matrix.GSNO_vs_wt37.edgeR.DE_results.MA_n_Volcano.pdf').  View these in your browser.
 
 <img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/BernWorkshop2016/images/MA_volcano_plot.png" width=450 />
 
@@ -68,7 +70,7 @@ Extract those differentially expressed (DE) transcripts that are at least 4-fold
 of the pairwise sample comparisons:
 
     % $TRINITY_HOME/Analysis/DifferentialExpression/analyze_diff_expr.pl \
-          --matrix ../Trinity_trans.TMM.EXPR.matrix \
+          --matrix ../Trinity_trans.isoform.TMM.EXPR.matrix \
           --samples ../samples.txt \
           -P 1e-3 -C 2 
 
@@ -82,9 +84,9 @@ transcripts identified at the specified thresholds can be obtained by examining 
 
 .
 
-    2144 diffExpr.P1e-3_C2.matrix
+    2160 diffExpr.P1e-3_C2.matrix
 
-Note, the number of lines in this file includes the top line with column names, so there are actually 2143 DE transcripts at this 4-fold and 1e-3 FDR threshold cutoff.
+Note, the number of lines in this file includes the top line with column names, so there are actually 2159 DE transcripts at this 4-fold and 1e-3 FDR threshold cutoff.
 
 Also included among these files is a heatmap 'diffExpr.P1e-3_C2.matrix.log2.centered.genes_vs_samples_heatmap.pdf' as shown below, with transcripts clustered along the vertical axis and samples clustered along the horizontal axis.
 
@@ -132,7 +134,7 @@ and verify your location:
 Now run the differential expression analysis at the gene level, using the 'gene' counts matrix as input.
 
     %  $TRINITY_HOME/Analysis/DifferentialExpression/run_DE_analysis.pl \
-          --matrix Trinity_genes.counts.matrix \
+          --matrix Trinity_trans.gene.counts.matrix \
           --samples_file samples.txt \
           --method edgeR \
           --output edgeR_genes
@@ -142,7 +144,7 @@ Analyze the differential expression results for the genes similarly as you did e
     %   cd edgeR_genes/
 
     %  $TRINITY_HOME/Analysis/DifferentialExpression/analyze_diff_expr.pl \
-          --matrix ../Trinity_genes.TMM.EXPR.matrix \
+          --matrix ../Trinity_trans.gene.TMM.EXPR.matrix \
           --samples ../samples.txt \
           -P 1e-3 -C 2 
 
