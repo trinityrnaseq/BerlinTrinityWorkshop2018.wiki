@@ -6,7 +6,7 @@ Having biological replicates for each of your samples is crucial for accurate de
 
 Create a samples.txt file containing the contents below (tab-delimited), indicating the name of the condition followed by the name of the biological replicate.   The replicate names must match up with the column headings of your counts matrix:
 
-    %  head -n1 Trinity_trans.counts.matrix | tee samples.txt
+    %  head -n1 Trinity_trans.isoform.counts.matrix | tee samples.txt
 
 .
 
@@ -24,16 +24,17 @@ and it should look like so:
 
 .
 
-    wt37	wt37_rep1_kallisto
-    wt37	wt37_rep2_kallisto
-    wt37	wt37_rep3_kallisto
-    GSNO	GSNO_rep1_kallisto
-    GSNO	GSNO_rep2_kallisto
-    GSNO	GSNO_rep3_kallisto
-    ph8	ph8_rep1_kallisto
-    ph8	ph8_rep2_kallisto
-    ph8	ph8_rep3_kallisto
-
+```
+wt37	wt37_rep1_salmon
+wt37	wt37_rep2_salmon
+wt37	wt37_rep3_salmon
+GSNO	GSNO_rep1_salmon
+GSNO	GSNO_rep2_salmon
+GSNO	GSNO_rep3_salmon
+ph8	ph8_rep1_salmon
+ph8	ph8_rep2_salmon
+ph8	ph8_rep3_salmon
+```
 
 Another thing to validate would be to ensure that there are physical tab characters that delimit the columns. You can do this using 'cat -te filename' like so:
 
@@ -41,15 +42,17 @@ Another thing to validate would be to ensure that there are physical tab charact
 
 .
 
-    wt37^Iwt37_rep1_kallisto$
-    wt37^Iwt37_rep2_kallisto$
-    wt37^Iwt37_rep3_kallisto$
-    GSNO^IGSNO_rep1_kallisto$
-    GSNO^IGSNO_rep2_kallisto$
-    GSNO^IGSNO_rep3_kallisto$
-    ph8^Iph8_rep1_kallisto$
-    ph8^Iph8_rep2_kallisto$
-    ph8^Iph8_rep3_kallisto$
+```
+wt37^Iwt37_rep1_salmon$
+wt37^Iwt37_rep2_salmon$
+wt37^Iwt37_rep3_salmon$
+GSNO^IGSNO_rep1_salmon$
+GSNO^IGSNO_rep2_salmon$
+GSNO^IGSNO_rep3_salmon$
+ph8^Iph8_rep1_salmon$
+ph8^Iph8_rep2_salmon$
+ph8^Iph8_rep3_salmon$
+```
 
 Here, you should see '^I' at positions of tab characters, and '$' at newline characters.  This is invaluable for verifying contents of text files when the formatting has to be very precise.  If your view doesn't look exactly as above, then you'll need to re-edit your file and be sure to replace any space characters you see with single tab characters, then re-examine it using the 'cat -te' approach.
 
