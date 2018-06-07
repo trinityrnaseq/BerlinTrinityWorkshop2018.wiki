@@ -12,7 +12,6 @@ Let's start with one of the wt37 fastq pairs like so:
              --left wt37_rep1_1.fastq  \
              --right wt37_rep1_2.fastq  \
              --transcripts Trinity.fasta  \
-             --output_prefix wt37_rep1 \
              --est_method RSEM  --aln_method bowtie \
              --trinity_mode \
              --output_dir wt37_rep1_rsem \
@@ -69,7 +68,6 @@ Kallisto is a newly developed tool for doing rna-seq based quantitation of trans
              --left wt37_rep1_1.fastq  \
              --right wt37_rep1_2.fastq  \
              --transcripts Trinity.fasta  \
-             --output_prefix wt37_rep1 \
              --est_method kallisto \
              --trinity_mode  \
              --output_dir wt37_rep1_kallisto \
@@ -120,7 +118,6 @@ Abundance estimates for wt37_rep2:
              --left wt37_rep2_1.fastq  \
              --right wt37_rep2_2.fastq  \
              --transcripts Trinity.fasta  \
-             --output_prefix wt37_rep2 \
              --est_method kallisto \
              --trinity_mode  \
              --output_dir wt37_rep2_kallisto
