@@ -71,7 +71,7 @@ Trinity comes with a 'PtR' script that we use to simplify making various charts 
 Run the following to compare your biological replicates:
 
     % $TRINITY_HOME/Analysis/DifferentialExpression/PtR \
-     -m Trinity_trans.counts.matrix -s samples.txt \
+     -m Trinity_trans.isoform.counts.matrix -s samples.txt \
      --log2 --compare_replicates 
 
 This should have generated pdf files, with one pdf report for each of your sample types.  See what files were most recently created (via. 'ls -ltr') and you should find the following:
@@ -105,7 +105,7 @@ You should be viewing a multi-page pdf report file, where the views are in the f
 One common way to compare the sample replicates in the context of all samples is to generate a replicate correlation plot containing all replicates across all samples:
 
     % $TRINITY_HOME/Analysis/DifferentialExpression/PtR \
-          -m Trinity_trans.counts.matrix -s samples.txt \
+          -m Trinity_trans.isoform.TMM.EXPR.matrix -s samples.txt \
           --log2 --sample_cor_matrix
 
 This should generate a heatmap. (use 'ls -ltr' to find the name of the file, which should be 'Trinity_trans.counts.matrix.log2.sample_cor_matrix.pdf').  View it within the browser.
@@ -117,7 +117,7 @@ Ideally, you should see that your replicates are well correlated and cluster tog
 Another powerful technique for comparing samples and replicates is to use Principal Components Analysis (PCA). Run PCA on your data like so:
 
     % $TRINITY_HOME/Analysis/DifferentialExpression/PtR\
-           -m Trinity_trans.counts.matrix -s samples.txt\
+           -m Trinity_trans.isoform.TMM.EXPR.matrix -s samples.txt\
            --log2 --CPM --prin_comp 3
 
 This generates a pdf file containing the PCA plots.  Find it by 'ls -ltr' and view it using 'xpdf':
