@@ -60,55 +60,55 @@ Note, a similar RSEM outputted gene expression file exists for the 'gene' level 
     TRINITY_DN1005_c0_g1  TRINITY_DN1005_c0_g1_i1  3076.00  2947.38           425.00          86.82   79.16
 
 
-### Transcript expression quantitation using Kallisto
+### Transcript expression quantitation using Salmon
 
-Kallisto is a newly developed tool for doing rna-seq based quantitation of transcript expression. It is both very accurate and very fast.  Try running kallisto on this same set of reads for the sake of comparison.
+Salmon is a newly developed tool for doing rna-seq based quantitation of transcript expression. It is both very accurate and very fast.  Try running salmon on this same set of reads for the sake of comparison.
 
      %  $TRINITY_HOME/util/align_and_estimate_abundance.pl --seqType fq \
              --left wt37_rep1_1.fastq  \
              --right wt37_rep1_2.fastq  \
              --transcripts Trinity.fasta  \
-             --est_method kallisto \
+             --est_method salmon \
              --trinity_mode  \
-             --output_dir wt37_rep1_kallisto \
+             --output_dir wt37_rep1_salmon \
              --prep_reference
 
-In the case of kallisto, you'll find the transcript expression results in the file 'wt37_rep1_kallisto/abundance.tsv'.  View it like so:
+In the case of salmon, you'll find the transcript expression results in the file 'wt37_rep1_salmon/quant.sf'.  View it like so:
 
-    % head wt37_rep1_kallisto/abundance.tsv | column -t
+    % head wt37_rep1_salmon/quant.sf | column -t
 
 .
 
-    target_id               length  eff_length  est_counts   tpm
-    TRINITY_DN144_c0_g1_i1  4833    4703.42     138          16.266
-    TRINITY_DN144_c0_g2_i1  2228    2098.42     0.000103136  2.72479e-05
-    TRINITY_DN179_c0_g1_i1  1524    1394.42     227          90.2502
-    TRINITY_DN159_c0_g1_i1  659     529.534     7.75713      8.12123
-    TRINITY_DN159_c0_g2_i1  247     119.949     0.24287      1.12251
-    TRINITY_DN153_c0_g1_i1  2378    2248.42     16           3.9451
-    TRINITY_DN130_c0_g1_i1  215     89.2898     776          4818.09
-    TRINITY_DN130_c1_g1_i1  295     166.986     216          717.115
-    TRINITY_DN106_c0_g1_i1  4442    4312.42     390          50.137
+    Name                    Length  EffectiveLength  TPM          NumReads
+    TRINITY_DN144_c0_g1_i1  4833    4705.077         16.169313    137.999745
+    TRINITY_DN144_c0_g2_i1  2228    2100.077         0.000067     0.000255
+    TRINITY_DN179_c0_g1_i1  1524    1396.077         89.638905    227.000000
+    TRINITY_DN159_c0_g1_i1  659     531.133          8.059984     7.765282
+    TRINITY_DN159_c0_g2_i1  247     120.742          1.071681     0.234718
+    TRINITY_DN153_c0_g1_i1  2378    2250.077         3.920150     16.000000 
+    TRINITY_DN130_c0_g1_i1  215     89.925           4757.290460  776.000000
+    TRINITY_DN130_c1_g1_i1  295     168.036          708.651159   216.000000
+    TRINITY_DN106_c0_g1_i1  4442    4314.077         49.837557    390.000000
 
 and similarly, we have a file containing the 'gene' level expression estimates:
 
-    % head wt37_rep1_kallisto/abundance.tsv.genes | column -t
+    % head wt37_rep1_salmon/quant.sf.genes | column -t
 
 .
 
 
-    target_id             length   eff_length  est_counts  tpm
-    TRINITY_DN2774_c0_g1  2926.00  2796.42     31.00       6.15
-    TRINITY_DN5482_c0_g1  3064.00  2934.42     344.00      64.99
-    TRINITY_DN6803_c0_g1  1439.00  1309.42     1379.00     583.85
-    TRINITY_DN386_c0_g2   4279.00  4149.42     3.23        0.43
-    TRINITY_DN23_c0_g2    632.00   502.53      9.99        11.02
-    TRINITY_DN5348_c0_g1  2091.00  1961.42     264.00      74.62
-    TRINITY_DN5222_c0_g1  2416.00  2286.42     148.00      35.89
-    TRINITY_DN4680_c0_g1  1420.00  1290.42     167.00      71.75
-    TRINITY_DN2900_c0_g1  283.00   155.12      1.00        3.57
+    Name                  Length   EffectiveLength  TPM     NumReads
+    TRINITY_DN4769_c0_g1  621.00   493.14           4.47    4.00
+    TRINITY_DN4325_c0_g1  1158.00  1030.08          106.50  199.00
+    TRINITY_DN353_c0_g1   533.00   405.18           10.88   8.00
+    TRINITY_DN6103_c0_g1  469.00   341.24           6.46    4.00
+    TRINITY_DN5834_c0_g1  221.00   95.62            28.83   5.00
+    TRINITY_DN5012_c0_g1  1090.00  962.08           12.61   22.00
+    TRINITY_DN6811_c0_g1  352.00   224.63           4.91    2.00
+    TRINITY_DN2924_c0_g1  956.00   828.10           21.30   32.00
+    TRINITY_DN5980_c0_g1  220.00   94.67            0.00    0.00
 
-#### Run kallisto on each of the remaining pairs of samples.
+#### Run salmon on each of the remaining pairs of samples.
 
 Running this on all the samples can be monotonous, and with many more samples, advanced users would generally write a short script to fully automate this process.  We won't be scripting here, but instead just directly execute abundance estimation just as we did above but on the other five pairs of fastq files.  We'll examine the outputs of each in turn, as a sanity check and also just for fun.
 
@@ -118,9 +118,9 @@ Abundance estimates for wt37_rep2:
              --left wt37_rep2_1.fastq  \
              --right wt37_rep2_2.fastq  \
              --transcripts Trinity.fasta  \
-             --est_method kallisto \
+             --est_method salmon \
              --trinity_mode  \
-             --output_dir wt37_rep2_kallisto
+             --output_dir wt37_rep2_salmon
        
 
 Abundance estimates for wt37_rep3:
@@ -129,10 +129,9 @@ Abundance estimates for wt37_rep3:
              --left wt37_rep3_1.fastq  \
              --right wt37_rep3_2.fastq  \
              --transcripts Trinity.fasta  \
-             --output_prefix wt37_rep3 \
-             --est_method kallisto \
+             --est_method salmon \
              --trinity_mode  \
-             --output_dir wt37_rep3_kallisto 
+             --output_dir wt37_rep3_salmon 
 
 Now we're done with processing the wt37 biological replicates, and we'll proceed to now run abundance estimations for the **GSNO** samples.
 
@@ -142,10 +141,9 @@ Abundance estimates for GSNO_rep1:
              --left GSNO_rep1_1.fastq  \
              --right GSNO_rep1_2.fastq  \
              --transcripts Trinity.fasta  \
-             --output_prefix GSNO_rep1 \
-             --est_method kallisto \
+             --est_method salmon \
              --trinity_mode  \
-             --output_dir GSNO_rep1_kallisto 
+             --output_dir GSNO_rep1_salmon 
 
 
 Abundance estimates for GSNO_rep2:
@@ -154,10 +152,9 @@ Abundance estimates for GSNO_rep2:
              --left GSNO_rep2_1.fastq  \
              --right GSNO_rep2_2.fastq  \
              --transcripts Trinity.fasta  \
-             --output_prefix GSNO_rep2 \
-             --est_method kallisto \
+             --est_method salmon \
              --trinity_mode  \
-             --output_dir GSNO_rep2_kallisto 
+             --output_dir GSNO_rep2_salmon 
 
 
 Abundance estimates for GSNO_rep3:
@@ -166,10 +163,9 @@ Abundance estimates for GSNO_rep3:
              --left GSNO_rep3_1.fastq  \
              --right GSNO_rep3_2.fastq  \
              --transcripts Trinity.fasta  \
-             --output_prefix GSNO_rep3 \
-             --est_method kallisto \
+             --est_method salmon \
              --trinity_mode  \
-             --output_dir GSNO_rep3_kallisto 
+             --output_dir GSNO_rep3_salmon 
 
 
 And now let's tackle abundance estimation for each of the **ph8** sample replicates.
@@ -181,9 +177,8 @@ Abundance estimates for ph8_rep1:
              --right ph8_rep1_2.fastq  \
              --transcripts Trinity.fasta  \
              --output_prefix ph8_rep1 \
-             --est_method kallisto \
              --trinity_mode  \
-             --output_dir ph8_rep1_kallisto
+             --output_dir ph8_rep1_salmon
 
 
 Abundance estimates for ph8_rep2:
@@ -193,9 +188,8 @@ Abundance estimates for ph8_rep2:
              --right ph8_rep2_2.fastq  \
              --transcripts Trinity.fasta  \
              --output_prefix ph8_rep2 \
-             --est_method kallisto \
              --trinity_mode  \
-             --output_dir ph8_rep2_kallisto
+             --output_dir ph8_rep2_salmon
 
 Abundance estimates for ph8_rep3:
 
@@ -203,10 +197,9 @@ Abundance estimates for ph8_rep3:
              --left ph8_rep3_1.fastq  \
              --right ph8_rep3_2.fastq  \
              --transcripts Trinity.fasta  \
-             --output_prefix ph8_rep3 \
-             --est_method kallisto \
+             --est_method salmon \
              --trinity_mode  \
-             --output_dir ph8_rep3_kallisto
+             --output_dir ph8_rep3_salmon
 
 
 For each of these abundance estimation runs, you should find the corresponding output directories and abundance estimation tables within them.
