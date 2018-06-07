@@ -7,9 +7,9 @@ Try assembling a small subset of 100k reads from the in silico normalized and qu
 
 First, take the top 100k reads from each of the paired-ends of one of the samples. Note, since in fastq file format there are 4 lines / sequence record, we'll want to take the top 400k lines of each file to obtain the top 100k reads.
 
-    % head -n400000 insil_norm_ex/wt37_1.P.qtrim.normalized_K25_C50_pctSD200.fq > left.100k.fastq
+    % head -n400000 insil_norm_ex/left.norm.fq > left.100k.fastq
 
-    % head -n400000 insil_norm_ex/wt37_2.P.qtrim.normalized_K25_C50_pctSD200.fq > right.100k.fastq
+    % head -n400000 insil_norm_ex/right.norm.fq > right.100k.fastq
 
 Now run Trinity to assemble those reads:
 
