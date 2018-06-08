@@ -2,7 +2,7 @@
 
 [Introductory slides from Carlo Pecoraro](docs/Physalia_courses_TrinityWS2017.pdf)
 
-Visit <http://34.223.228.45/ws.html> to access our AWS computational resources.
+[Student AWS Instances Table](student_AWS_instances_table)
 
 # Agenda
 
