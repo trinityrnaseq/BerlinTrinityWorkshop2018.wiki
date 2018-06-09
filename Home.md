@@ -1,4 +1,4 @@
-# Welcome to the Berlin 2017 Trinity Workshop Wiki!
+# Welcome to the Berlin 2018 Trinity Workshop Wiki!
 
 [Introductory slides from Carlo Pecoraro](docs/Physalia_courses_TrinityWS2017.pdf)
 
