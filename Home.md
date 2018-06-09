@@ -30,6 +30,15 @@
 |   |   | Review and custom data analyses |
 |                    |           | [Comments on software installations for later use on different resources](installation_notes) |
 
+# Suggested readings and resources:
+
+*  Trinity protocol paper: <https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3875132/>
+*  Trinity website and documentation: <https://github.com/trinityrnaseq/trinityrnaseq/wiki>
+*  Comparing differential expression methods: <https://bmcbioinformatics.biomedcentral.com/articles/10.1186/1471-2105-14-91>
+*  Transcript vs. gene level expression DE: <https://www.ncbi.nlm.nih.gov/pubmed/26925227>
+*  Number of sample replicates needed for DE studies: <https://www.ncbi.nlm.nih.gov/pubmed/27022035>
+*  Specialty topic: Robust gene network inference: <https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3512113/>
+
 # Misc notes
 
 ## Downloading files from SRA:
