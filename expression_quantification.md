@@ -44,7 +44,7 @@ TPM 'transcripts per million' is generally the favored metric, as all TPM values
 
 Note, a similar RSEM outputted gene expression file exists for the 'gene' level expression data. For example:
 
-    %  head wt37_rep1_rsem/wt37_rep1.genes.results | column -t 
+    %  head wt37_rep1_rsem/RSEM.genes.results | column -t 
 
 .
 
