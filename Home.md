@@ -8,25 +8,25 @@
 
 | Day                | Time      | Activities |
 | ------------------ | --------- | ---------- |
-| Monday, June 12    | morning   | Workshop Introduction [-slides-](docs/1_IntroToTrinityRNASeq.pdf)|
+| Monday, June 11    | morning   | Workshop Introduction [-slides-](docs/1_IntroToTrinityRNASeq.pdf)|
 |                    |           | Exploring the Computational Infrastructure [-slides-](docs/2_ExploreComputationalInfrastructure.pdf)|
 |                    | afternoon | [Unix command-line review](unix_intro_tutorial)|
 |                    |           | [Data overview and setup](data_overview_and_setup)
 |                    |           | [Using FASTQC and Trimmomatic](fastqc_trimmomatic_normalization) [-slides-](docs/3_Fastqc_and_trimmomatic.pdf)|
 |                    |           |                              |
-| Tuesday, June 13   | morning   | [Trinity de novo transcriptome assembly](trinity_assembly) [-slides-](docs/4_TrinityAssembly.pdf)|
+| Tuesday, June 12   | morning   | [Trinity de novo transcriptome assembly](trinity_assembly) [-slides-](docs/4_TrinityAssembly.pdf)|
 |                    | afternoon | Uploading own data or identifying and downloading SRA studies of interest [-slides-](docs/FileZilla_instructions.pdf)|
 |                    |           |                      |
-| Wednesday, June 14 | morning   | [Expression quantification](expression_quantification) [-slides-](docs/5_ExpressionQuantification.pdf)|
+| Wednesday, June 13 | morning   | [Expression quantification](expression_quantification) [-slides-](docs/5_ExpressionQuantification.pdf)|
 |                    |           | [Quality assessment for assembly](assembly_quality_assessment) [-slides-](docs/6_AssemblyQualityAssessment.pdf)|
 |                    | afternoon | [QC samples and replicates](sample_and_replicate_QC) |
 |       |           |                                                |
-|  Thursday, June 15  | morning   | [Statistical methods for differential expression analysis](diff_expression) [-slides-](docs/7_DifferentialExpression.pdf)|
+|  Thursday, June 14  | morning   | [Statistical methods for differential expression analysis](diff_expression) [-slides-](docs/7_DifferentialExpression.pdf)|
 |                    | afternoon | [Transcript clustering and expression profiling](expression_profiling) |
 |   |   | [Methods for functional annotation](functional_annotation) [-slides-](docs/8_FunctionalAnnotation.pdf) |
 |                    |  | [Trinotate and TrinotateWeb](trinotate) |
 |                    |           |                 |
-|   Friday, June 16  | morning | [Functional enrichment analysis](functional_enrichment) |
+|   Friday, June 15  | morning | [Functional enrichment analysis](functional_enrichment) |
 |   |   | Review and custom data analyses |
 |                    |           | [Comments on software installations for later use on different resources](installation_notes) |
 
