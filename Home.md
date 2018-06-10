@@ -8,22 +8,22 @@
 
 | Day                | Time      | Activities |
 | ------------------ | --------- | ---------- |
-| Monday, June 11    | morning   | Workshop Introduction [-slides-](docs/1_IntroToTrinityRNASeq.pdf)|
-|                    |           | Exploring the Computational Infrastructure [-slides-](docs/2_ExploreComputationalInfrastructure.pdf)|
+| Monday, June 11    | morning   | Workshop Introduction [-slides-](docs/1_IntroToTrinityRNASeq-Berlin2018.pdf)|
+|                    |           | Exploring the Computational Infrastructure [-slides-](docs/2_ExploreComputationalInfrastructure-Berlin2018.pdf)|
 |                    | afternoon | [Unix command-line review](unix_intro_tutorial)|
 |                    |           | [Data overview and setup](data_overview_and_setup)
-|                    |           | [Using FASTQC and Trimmomatic](fastqc_trimmomatic_normalization) [-slides-](docs/3_Fastqc_and_trimmomatic.pdf)|
+|                    |           | [Using FASTQC and Trimmomatic](fastqc_trimmomatic_normalization) [-slides-](docs/3_Fastqc_and_trimmomatic-Berlin2018.pdf)|
 |                    |           |                              |
-| Tuesday, June 12   | morning   | [Trinity de novo transcriptome assembly](trinity_assembly) [-slides-](docs/4_TrinityAssembly.pdf)|
-|                    | afternoon | Uploading own data or identifying and downloading SRA studies of interest [-slides-](docs/FileZilla_instructions.pdf)|
+| Tuesday, June 12   | morning   | [Trinity de novo transcriptome assembly](trinity_assembly) [-slides-](docs/4_TrinityAssembly-Berlin2018.pdf)|
+|                    | afternoon | Uploading own data or identifying and downloading SRA studies of interest [-slides-](docs/FileZilla_instructions-Berlin2018.pdf)|
 |                    |           |                      |
-| Wednesday, June 13 | morning   | [Expression quantification](expression_quantification) [-slides-](docs/5_ExpressionQuantification.pdf)|
-|                    |           | [Quality assessment for assembly](assembly_quality_assessment) [-slides-](docs/6_AssemblyQualityAssessment.pdf)|
+| Wednesday, June 13 | morning   | [Expression quantification](expression_quantification) [-slides-](docs/5_ExpressionQuantification-Berlin2018.pdf)|
+|                    |           | [Quality assessment for assembly](assembly_quality_assessment) [-slides-](docs/6_AssemblyQualityAssessment-Berlin2018.pdf)|
 |                    | afternoon | [QC samples and replicates](sample_and_replicate_QC) |
 |       |           |                                                |
-|  Thursday, June 14  | morning   | [Statistical methods for differential expression analysis](diff_expression) [-slides-](docs/7_DifferentialExpression.pdf)|
+|  Thursday, June 14  | morning   | [Statistical methods for differential expression analysis](diff_expression) [-slides-](docs/7_DifferentialExpression-Berlin2018.pdf)|
 |                    | afternoon | [Transcript clustering and expression profiling](expression_profiling) |
-|   |   | [Methods for functional annotation](functional_annotation) [-slides-](docs/8_FunctionalAnnotation.pdf) |
+|   |   | [Methods for functional annotation](functional_annotation) [-slides-](docs/8_FunctionalAnnotation-Berlin2018.pdf) |
 |                    |  | [Trinotate and TrinotateWeb](trinotate) |
 |                    |           |                 |
 |   Friday, June 15  | morning | [Functional enrichment analysis](functional_enrichment) |
