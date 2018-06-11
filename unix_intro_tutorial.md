@@ -378,12 +378,13 @@ The output will be
 
 We use the '<' symbol to redirect the input of a command.  Using '<' you can redirect the input to come from a file rather than the keyboard. For example, to sort the list of fruit, first create a file containing your list of fruit:
 
-    echo "artichoke
-      beetroot
-      carrot
-      strawberry
-      pineapple" > biglist
-
+```
+echo "artichoke
+beetroot
+carrot
+strawberry
+pineapple" > biglist
+```
 
 Then sort it like so:
 
