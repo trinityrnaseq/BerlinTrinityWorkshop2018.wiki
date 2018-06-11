@@ -1,3 +1,15 @@
+# Ideal target RNA-Seq data sets for the Trinity training workshop
+
+To get the most out of the Trinity training workshop, it's best to have:
+
+* RNA-Seq data sets most relevant to your research interests (and biological questions)
+* At least 2 sample types (experimental conditions, tissue types, etc.)
+* Read lengths at least 75 bases per read
+* All paired-end or single-end reads (not mixed, to keep it simple)
+* At least 2 biological replicates for each sample (for differential expression analysis)
+
+Below are instructions for capturing data for use with the workshop, either using a sampling of your own data, or using publicly available samples of interest.
+
 # Running Trinity using your own data
 
 To ensure that we have sufficient computational resources and time available to generate an assembly that will be useful for training in this workshop, let's limit the number of reads that we assemble to 100k total reads per biological replicate.  
