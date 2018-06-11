@@ -8,8 +8,19 @@ If you have many replicates and would end up accumulating more than 5M PE reads,
 
 If starting from gzipped fastq files, we would want to run the following per sample, extracting the top (100k * 4) or (n * 4) number of lines, where n is the number of reads we would want to extract from the fastq file, with 4 lines per fastq sequence record. An example command is as follows:
 
-    %  zcat file.fastq.gz | head -n 400000  | gzip > file.100k.gz
+    %  zcat file.fastq.gz | head -n 400000  | gzip > file.100k.fastq.gz
 
+Ideally, the above would be done on the computer that has the full data stored on it.  Once you have the subsetted files (ie. file.100k.fastq.gz), you can then upload them to the cloud, as described below.
+
+### Upload your data to your cloud instance:
+
+Using your sftp_url, you can upload your data to the cloud.  It's perhaps easiest to use the tool [FileZilla](docs/FileZilla_instructions-Berlin2018.pdf) to upload to the cloud.  From the [student_AWS_instances_table](student_AWS_instances_table) you can find your sftp_url value formatted like so:   IP_address:port_number    Separate these values and use them according to the [FileZilla](docs/FileZilla_instructions-Berlin2018.pdf) link provided.
+
+Alternatively, if you want to use a command-line based tool, you can use 'sftp' directly:
+
+    %  sftp -P ${port_number} training@${IP_ADDRESS}
+
+when prompted for the password, enter our super-secret password.
 
 # Alternatively, Downloading RNA-Seq data of interest from SRA:
 
@@ -18,7 +29,7 @@ The command below will generate an 'interleaved' fastq file, where record 1 is f
 >below, we retrieve SRA accession: SRR390728 and use the -X 5 parameter to simply limit the number of reads in this small example.  When you run it with your sample of interest, use your SRR-value and do not use the -X 5 parameter.
 
     % fastq-dump --defline-seq '@$sn[_$rn]/$ri' --split-files -X 5 -Z  SRR390728 | \
-           head -n8000000 | gzip > SRR390728.interleaved.fastq.gz
+           head -n400000| gzip > SRR390728.interleaved.fastq.gz
 
 Now, to de-interleave and generate the two separate fastq files for the 'left' and 'right' read mates, we can do the following:
 
@@ -34,7 +45,7 @@ Now, to de-interleave and generate the two separate fastq files for the 'left' a
 
     % fastq-dump --defline-seq '@$sn[_$rn]/$ri' --split-files -X 5 -Z  SRR390728 | \
       paste - - - - - - - - | \
-      head -n1000000 | \
+      head -n100000 | \
       tee >(cut -f 1-4 | tr '\t' '\n' | gzip > reads-1.fastq.gz) | \
       cut -f 5-8 | tr '\t' '\n' | gzip -c > reads-2.fastq.gz
 
