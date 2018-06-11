@@ -8,6 +8,10 @@ To get the most out of the Trinity training workshop, it's best to have:
 * All paired-end or single-end reads (not mixed, to keep it simple)
 * At least 2 biological replicates for each sample (for differential expression analysis)
 
+Homework: 
+*  If you brought your own data, prepare the subsets below
+*  If you need to find publicly available data to use, search [SRA](https://www.ncbi.nlm.nih.gov/sra) for samples of interest that meet the criteria above.
+
 Below are instructions for capturing data for use with the workshop, either using a sampling of your own data, or using publicly available samples of interest.
 
 # Running Trinity using your own data
@@ -33,6 +37,9 @@ Alternatively, if you want to use a command-line based tool, you can use 'sftp' 
     %  sftp -P ${port_number} training@${IP_ADDRESS}
 
 when prompted for the password, enter our super-secret password.
+
+>This step of uploading your data can only be done during class time. Instances are not available outside of class time for most of the workshop.
+
 
 # Alternatively, Downloading RNA-Seq data of interest from SRA:
 
