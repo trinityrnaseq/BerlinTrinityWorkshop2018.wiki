@@ -43,6 +43,15 @@ when prompted for the password, enter our super-secret password.
 
 # Alternatively, Downloading RNA-Seq data of interest from SRA:
 
+## Find a data set of interest in SRA
+
+At [SRA](https://www.ncbi.nlm.nih.gov/sra), try searching for and identifying RNA-Seq data sets of interest, as per the criteria mentioned at top.
+
+For example, try search string:  "rna-seq AND salamander"
+
+
+## Extract a sampling of the data
+
 The command below will generate an 'interleaved' fastq file, where record 1 is followed immediately by record 2, and we'll extract the top 1M read pairs (which = 8M top lines due to the interleaving).
 
 >below, we retrieve SRA accession: SRR390728 and use the -X 5 parameter to simply limit the number of reads in this small example.  When you run it with your sample of interest, use your SRR-value and do not use the -X 5 parameter.
