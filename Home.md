@@ -15,7 +15,7 @@
 |                    |           | [Using FASTQC and Trimmomatic](fastqc_trimmomatic_normalization) [-slides-](docs/3_Fastqc_and_trimmomatic-Berlin2018.pdf)|
 |                    |           |                              |
 | Tuesday, June 12   | morning   | [Trinity de novo transcriptome assembly](trinity_assembly) [-slides-](docs/4_TrinityAssembly-Berlin2018.pdf)|
-|                    | afternoon | Uploading own data or identifying and downloading SRA studies of interest [-slides-](docs/FileZilla_instructions-Berlin2018.pdf)|
+|                    | afternoon | [Uploading own data or identifying and downloading SRA studies of interest](Preparing_your_data) [-slides-](docs/FileZilla_instructions-Berlin2018.pdf)|
 |                    |           |                      |
 | Wednesday, June 13 | morning   | [Expression quantification](expression_quantification) [-slides-](docs/5_ExpressionQuantification-Berlin2018.pdf)|
 |                    |           | [Quality assessment for assembly](assembly_quality_assessment) [-slides-](docs/6_AssemblyQualityAssessment-Berlin2018.pdf)|
