@@ -515,7 +515,7 @@ Some small binary to base10 conversion before we proceed (more [there] (https://
 
 How is that useful to us? Well, we can replace every `rwx` block by the corresponding base10 number to change the permissions. For example:
 
-% chmod 666 biglist
+    % chmod 666 biglist
 
 will have the same effect as the last command we ran (`chmod a+rw biglist`); _i.e._ setting the read and write permissions to all.
 
