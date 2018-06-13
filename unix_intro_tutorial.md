@@ -663,6 +663,6 @@ where 'session_name' is the name of the session that you want to reattach to.
 
 To exit a screen session, simply type 'exit' from within the session (instead of detaching from it).
 
+## Command line Reference
 
-
-
+Excellent [PDF](https://files.fosswire.com/2007/08/fwunixref.pdf) summarising the most important UNIX commands.
