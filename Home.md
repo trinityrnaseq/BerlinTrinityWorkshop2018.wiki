@@ -42,6 +42,9 @@
 
 # Misc notes
 
+For those with mixed samples, please explore methods for [selecting or depleting sequences based on target alignments](Selective-sequence-subtraction-using-bowtie2-in-prep-for-Trinity-assembly)
+
+
 ## Windows-users: 
 
 "Get that linux feeling ... on windows"
