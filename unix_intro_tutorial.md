@@ -411,7 +411,7 @@ Using pipes is an efficient way to communicate between programs or steps in a co
 
 #### Advanced - Logical operators
 
-Input / Output can also be controlled through the logical operators `&&` (logical AND) and `||` (logical OR). `&&` will return a successful [exit code](http://www.tldp.org/LDP/abs/html/exit-status.html) if both commands succeed. `||` will return a successful exit code if either command succeeds. Here are two examples that tests for `1` the presence of a file and upon success echoes a message and `2` the absence of a directory and upon failure echoes a message.
+Input / Output can also be controlled through the logical operators `&&` (logical AND) and `||` (logical OR). `&&` will return a successful [exit code](http://www.tldp.org/LDP/abs/html/exit-status.html) if both commands succeed. `||` will return a successful exit code if either command succeeds. Here are two examples that test for _1)_ the presence of a file and upon success echoes a message and _2)_ the absence of a directory and upon failure echoes a message.
 
     % test -f biglist && echo file exists
 
