@@ -497,8 +497,27 @@ Try changing access permissions on the file science.txt and on the directory bac
 
 Use ls -l to check that the permissions have changed.
 
+#### Advanced usage
+The permissions consist of three `rwx` blocks, one for the user, one for the group and one for others. If we think as a computer, giving a permission (`+`) equals to setting a bit (a unit of information expressed as either a 0 or 1 in binary notation) to 1. Removing the permissions corresponds to setting that bit to 0. Hence, we can represent the a `rwx` block as three bits.
 
+Some small binary to base10 conversion before we proceed (more [there] (https://en.wikipedia.org/wiki/Binary_number#Binary_counting)):
 
+|binary|base10|
+|---|-|
+|000|0|
+|001|1|
+|010|2|
+|011|3|
+|100|4|
+|101|5|
+|110|6|
+|111|7|
+
+How is that useful to us? Well, we can replace every `rwx` block by the corresponding base10 number to change the permissions. For example:
+
+% chmod 666 biglist
+
+will have the same effect as the last command we ran (`chmod a+rw biglist`); _i.e._ setting the read and write permissions to all.
 
 ## Process monitoring
 
