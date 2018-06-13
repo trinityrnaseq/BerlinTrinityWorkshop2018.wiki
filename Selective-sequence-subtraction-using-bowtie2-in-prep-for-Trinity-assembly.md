@@ -10,7 +10,7 @@ Given a 'target.genome.fa' file that contains target sequences, build the bowtie
 
 >Below is the simplest approach to take, ignoring read pairing info.
 
-## Select capture
+## Selective capture
 
 Then, perform bowtie2 to align the reads.  If you want to capture the reads that align to your target sequences of interest, you would run the following:
 
