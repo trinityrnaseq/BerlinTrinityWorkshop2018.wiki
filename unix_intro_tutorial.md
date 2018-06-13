@@ -409,7 +409,9 @@ For example, using two tools we discussed earlier - 'grep' and 'wc', let's cat t
 
 Using pipes is an efficient way to communicate between programs or steps in a computational workflow, and we'll see many examples of this in bioinformatics.
 
-#### Advanced - Logical operators
+#### Advanced
+
+* Logical operators
 
 Input / Output can also be controlled through the logical operators `&&` (logical AND) and `||` (logical OR). `&&` will return a successful [exit code](http://www.tldp.org/LDP/abs/html/exit-status.html) if both commands succeed. `||` will return a successful exit code if either command succeeds. Here are two examples that test for _1)_ the presence of a file and upon success echoes a message and _2)_ the absence of a directory and upon failure echoes a message.
 
@@ -417,6 +419,29 @@ Input / Output can also be controlled through the logical operators `&&` (logica
 
     % test -d non_existing_dir || echo "no such directory"
 
+* Other flow controls
+
+In the console, running a command will take the prompt away; _i.e. you won't be able to interact with the console - as long as the process you started is running. There are possibilities to have processes (especially long ones) running in the background, so that you can go on interacting with the environment and perform other tasks. To do so, you can append an `&` at the end of your command.
+
+    % sleep 100000 &
+
+The previous command will have a process sleeping for 100 thousand seconds in the background. It is possible to restore jobs running in the background to the foreground. This is done using the `fg` command.
+
+    % fg
+
+Now the `sleep` process is in the foreground and you can't interact anymore with your environment. To send the process in the background again, we first need to interrupt it (`Ctrl-Z`) before  using the `bg` function.
+
+    % Ctrl-Z
+    % bg
+
+The job is now again in the background. To inspect all the current jobs in your environment, you can use the `jobs -l` command.
+
+    % jobs -l
+
+Finally, let's resume that useless sleep process to the foreground and terminate it.
+
+    % fg
+    % Ctrl-C
 
 ### Summary - Input / Output, Redirection and Pipes
 
