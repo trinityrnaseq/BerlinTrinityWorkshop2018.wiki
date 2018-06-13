@@ -83,7 +83,7 @@ Use the 'cd' to change directories.  To enter the new 'mydir' directory, you wou
 Verify that you've changed directories (hint: use the 'pwd' command)
 
 
-### Summary - Files and Dirctories
+### Summary - Files and Directories
 
 | Command | Action |
 | ------- | ------ |
