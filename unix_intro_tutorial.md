@@ -498,7 +498,7 @@ Try changing access permissions on the file science.txt and on the directory bac
 Use ls -l to check that the permissions have changed.
 
 #### Advanced usage
-The permissions consist of three `rwx` blocks, one for the user, one for the group and one for others. If we think as a computer, giving a permission (`+`) equals to setting a bit (a unit of information expressed as either a 0 or 1 in binary notation) to 1. Removing the permissions corresponds to setting that bit to 0. Hence, we can represent the a `rwx` block as three bits.
+The permissions consist of three `rwx` blocks, one for the user, one for the group and one for others. If we think as a computer, giving a permission (`+`) equals to setting a bit (a unit of information expressed as either a 0 or 1 in binary notation) to `1`. Removing the permission (`-`) corresponds to setting that bit to `0`. Hence, we can represent the a `rwx` block as three bits `(r)0/1 (w)0/1 (x)0/1`.
 
 Some small binary to base10 conversion before we proceed (more [there] (https://en.wikipedia.org/wiki/Binary_number#Binary_counting)):
 
@@ -643,6 +643,26 @@ For example, say we have a file on an ftp site that we want to retrieve from the
 
 Does this file now appear in your working directory?  Can you view the contents?
 
+## File validation
+
+Transferring files from device to device or over the internet always involves the risk that data gets corrupted. Definitely not something you want to happen to your precious experiment results. Commonly, core/sequencing facilities will provide alongside your files, other file(s) that contain a [checksum](https://en.wikipedia.org/wiki/Checksum) of these files. Most commonly, these will be `md5` checksums. Let's retrieve the md5 for our example file:
+
+    % wget ftp://ftp.broadinstitute.org/pub/users/bhaas/example_file.txt.md5
+
+Next, let's use the `md5sum` utility to check that the file was successfully transferred.
+
+    % md5sum -c example_file.txt.md5
+
+You should get an output similar to the following:
+
+.
+    example_file.txt OK
+
+`md5sum` is the tool can also be used to create `md5` checksums, _e.g._
+
+    % md5sum example_file.txt
+
+Saving this output to a file is the way we created the `example_file.txt.md5` file and the way you can ensure a safe transfer of your data to your colleagues; _i.e._ if you are on the sender rather than the receiver end.
 
 ## Manual for unix tools (man pages)
 
