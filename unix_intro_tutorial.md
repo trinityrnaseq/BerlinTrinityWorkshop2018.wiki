@@ -655,7 +655,6 @@ Next, let's use the `md5sum` utility to check that the file was successfully tra
 
 You should get an output similar to the following:
 
-.
     example_file.txt OK
 
 `md5sum` is the tool can also be used to create `md5` checksums, _e.g._
