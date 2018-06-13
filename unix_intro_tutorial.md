@@ -409,6 +409,15 @@ For example, using two tools we discussed earlier - 'grep' and 'wc', let's cat t
 
 Using pipes is an efficient way to communicate between programs or steps in a computational workflow, and we'll see many examples of this in bioinformatics.
 
+#### Advanced - Logical operators
+
+Input / Output can also be controlled through the logical operators `&&` (logical AND) and `||` (logical OR). `&&` will return a successful [exit code](http://www.tldp.org/LDP/abs/html/exit-status.html) if both commands succeed. `||` will return a successful exit code if either command succeeds. Here are two examples that tests for `1` the presence of a file and upon success echoes a message and `2` the absence of a directory and upon failure echoes a message.
+
+    % test -f biglist && echo file exists
+
+    % test -d non_existing_dir || echo "no such directory"
+
+
 ### Summary - Input / Output, Redirection and Pipes
 
 | Command | Action |
@@ -418,7 +427,8 @@ Using pipes is an efficient way to communicate between programs or steps in a co
 | command < file | redirect standard input from a file |
 | cat file1 file2 > file0 | concatenate file1 and file2 to file0 |
 | sort | sort data |
-
+| cmd1 && cmd 2 | execute cmd 2 after cmd 1 only if cmd1 succeeded |
+| cmd1 \|\| cmd 2 | execute cmd 2 after cmd 1 whether or not cmd1 succeeded |
 
 
 ## File system security (access rights)
@@ -701,6 +711,8 @@ where 'session_name' is the name of the session that you want to reattach to.
 
 To exit a screen session, simply type 'exit' from within the session (instead of detaching from it).
 
-## Command line Reference
+## Extra reading
 
-Excellent [PDF](https://files.fosswire.com/2007/08/fwunixref.pdf) summarising the most important UNIX commands.
+* Command line Reference: Excellent [PDF](https://files.fosswire.com/2007/08/fwunixref.pdf) summarising the most important UNIX commands.
+* Advanced Bash scripting [guide] (http://www.tldp.org/LDP/abs/html/)
+* Nice online tutorial at [Codecademy](https://www.codecademy.com/catalog/language/bash) (that basic tutorial content is free but requires an account)
