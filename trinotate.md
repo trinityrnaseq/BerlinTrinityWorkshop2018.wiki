@@ -85,8 +85,8 @@ Load in the transcript and gene-level expression data stored in the matrices we 
             --sqlite Trinotate.sqlite \
             --transcript_mode \
             --samples_file ../samples.txt \
-            --count_matrix ../Trinity_trans.isoforms.counts.matrix \
-            --fpkm_matrix ../Trinity_trans.isoforms.TMM.EXPR.matrix
+            --count_matrix ../Trinity_trans.isoform.counts.matrix \
+            --fpkm_matrix ../Trinity_trans.isoform.TMM.EXPR.matrix
 
     # load gene expression data
     %  /usr/local/src/Trinotate/util/transcript_expression/import_expression_and_DE_results.pl \
