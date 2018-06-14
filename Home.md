@@ -26,9 +26,10 @@
 |                    |  | [Trinotate and TrinotateWeb](trinotate) |
 |                    |   7pm         |  Dinner @ [Golgatha, Katzbachstraße, Berlin](https://www.google.com/maps/place/Golgatha/@52.4867036,13.3763856,17z/data=!3m1!4b1!4m5!3m4!1s0x47a850247c29c633:0x1c09cb14d10762b7!8m2!3d52.4867004!4d13.3785796) |
 |                    |           |                 |
-|   Friday, June 15  | morning | [Functional enrichment analysis](functional_enrichment) |
-|   |   | Review and custom data analyses |
-|                    |           | [Comments on software installations for later use on different resources](installation_notes) |
+|   Friday, June 15  | morning | Special Topic: Inference in Biological Networks |
+|   |   | Independent work on personal project data |
+|                    |  afternoon         | Continued independent work on personal project data |
+|                    |                    | Participant presentations  |        
 
 # Suggested readings and resources:
 
@@ -38,7 +39,7 @@
 *  Transcript vs. gene level expression DE: <https://www.ncbi.nlm.nih.gov/pubmed/26925227>
 *  Number of sample replicates needed for DE studies: <https://www.ncbi.nlm.nih.gov/pubmed/27022035>
 *  Specialty topic: Robust gene network inference: <https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3512113/>
-* Advanced RNA-Seq Data Analysis Course (EBI, Cambridge UK, 2018): <http://52.18.118.183:3000/>
+*  Advanced RNA-Seq Data Analysis Course (EBI, Cambridge UK, 2018): <http://52.18.118.183:3000/>
 
 # Misc notes
 
