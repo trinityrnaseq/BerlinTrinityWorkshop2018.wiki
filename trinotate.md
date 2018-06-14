@@ -85,16 +85,16 @@ Load in the transcript and gene-level expression data stored in the matrices we 
             --sqlite Trinotate.sqlite \
             --transcript_mode \
             --samples_file ../samples.txt \
-            --count_matrix ../Trinity_trans.counts.matrix \
-            --fpkm_matrix ../Trinity_trans.TMM.EXPR.matrix
+            --count_matrix ../Trinity_trans.isoforms.counts.matrix \
+            --fpkm_matrix ../Trinity_trans.isoforms.TMM.EXPR.matrix
 
     # load gene expression data
     %  /usr/local/src/Trinotate/util/transcript_expression/import_expression_and_DE_results.pl \
             --sqlite Trinotate.sqlite \
             --gene_mode \
             --samples_file ../samples.txt \
-            --count_matrix ../Trinity_genes.counts.matrix \
-            --fpkm_matrix ../Trinity_genes.TMM.EXPR.matrix
+            --count_matrix ../Trinity_trans.genes.counts.matrix \
+            --fpkm_matrix ../Trinity_trans.genes.TMM.EXPR.matrix
 
 Import the DE results from our edgeR result directories:
 
