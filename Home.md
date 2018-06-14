@@ -29,7 +29,7 @@
 |   Friday, June 15  | morning | Special Topic: Inference in Biological Networks |
 |   |   | Independent work on personal project data |
 |                    |  afternoon         | Continued independent work on personal project data |
-|                    |                    | Participant presentations  |        
+|                    |                    | [Participant presentations](participant_presentations)  |        
 
 # Suggested readings and resources:
 
