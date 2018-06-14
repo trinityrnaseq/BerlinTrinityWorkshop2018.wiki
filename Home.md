@@ -1,7 +1,5 @@
 # Welcome to the Berlin 2018 Trinity Workshop Wiki!
 
-[Introductory slides from Carlo Pecoraro](docs/Physalia_courses_TrinityWS2017.pdf)
-
 [Student AWS Instances Table](student_AWS_instances_table)
 
 # Agenda
@@ -26,6 +24,7 @@
 |                    | afternoon | [Transcript clustering and expression profiling](expression_profiling) |
 |   |   | [Methods for functional annotation](functional_annotation) [-slides-](docs/8_FunctionalAnnotation-Berlin2018.pdf) |
 |                    |  | [Trinotate and TrinotateWeb](trinotate) |
+|                    |   7pm         |  Dinner @ [Golgatha, Katzbachstraße, Berlin](https://www.google.com/maps/place/Golgatha/@52.4867036,13.3763856,17z/data=!3m1!4b1!4m5!3m4!1s0x47a850247c29c633:0x1c09cb14d10762b7!8m2!3d52.4867004!4d13.3785796) |
 |                    |           |                 |
 |   Friday, June 15  | morning | [Functional enrichment analysis](functional_enrichment) |
 |   |   | Review and custom data analyses |
