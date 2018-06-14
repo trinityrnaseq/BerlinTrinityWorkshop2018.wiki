@@ -20,7 +20,7 @@
 |                    |           | [Quality assessment for assembly](assembly_quality_assessment) [-slides-](docs/6_AssemblyQualityAssessment-Berlin2018.pdf)|
 |                    | afternoon | [QC samples and replicates](sample_and_replicate_QC) |
 |       |           |                                                |
-|  Thursday, June 14  | morning   | [Statistical methods for differential expression analysis](diff_expression) [-slides-](docs/7_DifferentialExpression-Berlin2018.pdf)|
+|  Thursday, June 14  | morning   | [Statistical methods for differential expression analysis](diff_expression) [-slides-](docs/7_DifferentialExpression-Berlin2018.pdf) [-extra slides (Charlotte Soneson)-](http://52.18.118.183:3000/materials/EBI2018/differential_expression.pdf)|
 |                    | afternoon | [Transcript clustering and expression profiling](expression_profiling) |
 |   |   | [Methods for functional annotation](functional_annotation) [-slides-](docs/8_FunctionalAnnotation-Berlin2018.pdf) |
 |                    |  | [Trinotate and TrinotateWeb](trinotate) |
@@ -38,6 +38,7 @@
 *  Transcript vs. gene level expression DE: <https://www.ncbi.nlm.nih.gov/pubmed/26925227>
 *  Number of sample replicates needed for DE studies: <https://www.ncbi.nlm.nih.gov/pubmed/27022035>
 *  Specialty topic: Robust gene network inference: <https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3512113/>
+* Advanced RNA-Seq Data Analysis Course (EBI, Cambridge UK, 2018): <http://52.18.118.183:3000/>
 
 # Misc notes
 
@@ -48,5 +49,4 @@ For those with mixed samples, please explore methods for [selecting or depleting
 
 "Get that linux feeling ... on windows"
   cygwin: <https://www.cygwin.com/>
-
 
