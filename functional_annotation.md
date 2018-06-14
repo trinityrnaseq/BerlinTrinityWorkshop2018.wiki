@@ -123,19 +123,27 @@ This .pep file will be used for various sequence homology and other bioinformati
 
 Earlier, we ran blastx against our mini SWISSPROT datbase to identify likely full-length transcripts.  Let's run blastx again to capture likely homolog information, and we'll lower our E-value threshold to 1e-5 to be less stringent than earlier.
 
-    % blastx -db ~/shared_ro/dbs/sprot.mini.pep \
-             -query Trinity.fasta -num_threads 2 \
-             -max_target_seqs 1 -outfmt 6 -evalue 1e-5 \
-              > swissprot.blastx.outfmt6
+    ###  This is what the command would look like, but let's skip it
+    ###  for the sake of time here.
+    #
+    # % blastx -db ~/shared_ro/dbs/sprot.mini.pep \
+    #         -query Trinity.fasta -num_threads 2 \
+    #         -max_target_seqs 1 -outfmt 6 -evalue 1e-5 \
+    #          > swissprot.blastx.outfmt6
 
->Note, blastx might take ~10 minutes to complete for this assembly.  Also, you would normally search the full swissprot database. Here we're searching a small relevant subset of Swissprot just to speed up the search in this workshop setting.
 
-Now, let's look for sequence homologies by just searching our predicted protein sequences rather than using the entire transcript as a target:
+Let's look for sequence homologies by just searching our predicted protein sequences rather than using the entire transcript as a target:
 
     % blastp -query Trinity.fasta.transdecoder.pep \
              -db ~/shared_ro/dbs/sprot.mini.pep -num_threads 2 \
              -max_target_seqs 1 -outfmt 6 -evalue 1e-5 \
               > swissprot.blastp.outfmt6
+
+
+>Note, you would normally search the full swissprot database. Here we're searching a small relevant subset of Swissprot just to speed up the search in this workshop setting.
+
+>When doing the blastp for your own data, use the full swissprot database that we have installed at:  ~/shared_ro/swissprot_full/uniprot_sprot.fasta
+
 
 Using our predicted protein sequences, let's also run a HMMER search against the Pfam database, and identify conserved domains that might be indicative or suggestive of function:
 
