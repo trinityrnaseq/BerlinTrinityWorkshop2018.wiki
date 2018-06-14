@@ -93,8 +93,8 @@ Load in the transcript and gene-level expression data stored in the matrices we 
             --sqlite Trinotate.sqlite \
             --gene_mode \
             --samples_file ../samples.txt \
-            --count_matrix ../Trinity_trans.genes.counts.matrix \
-            --fpkm_matrix ../Trinity_trans.genes.TMM.EXPR.matrix
+            --count_matrix ../Trinity_trans.gene.counts.matrix \
+            --fpkm_matrix ../Trinity_trans.gene.TMM.EXPR.matrix
 
 Import the DE results from our edgeR result directories:
 
