@@ -140,7 +140,7 @@ Let's look for sequence homologies by just searching our predicted protein seque
               > swissprot.blastp.outfmt6
 
 
->Note, you would normally search the full swissprot database. Here we're searching a small relevant subset of Swissprot just to speed up the search in this workshop setting.
+>Note, you would normally search the full swissprot database. Here we're searching a small relevant subset of Swissprot that's relevant to this Candida transcriptome, just to speed up the search as a demo in this workshop setting.
 
 >When doing the blastp for your own data, use the full swissprot database that we have installed at:  ~/shared_ro/swissprot_full/uniprot_sprot.fasta
 
