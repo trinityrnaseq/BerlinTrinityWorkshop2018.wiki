@@ -30,7 +30,7 @@
 |   |   | Independent work on personal project data |
 |                    |  afternoon         | Continued independent work on personal project data |
 |                    |                    | [Participant presentations](participant_presentations)  | 
-|                    |                    | [Downloading your data from the workshop cloud server] |   
+|                    |                    | [Downloading your data from the workshop cloud server](download_workshop_data) |   
 |                    |                    | [Running the Workshop Software via Docker Locally](run_workshop_docker_locally)|
          
 
