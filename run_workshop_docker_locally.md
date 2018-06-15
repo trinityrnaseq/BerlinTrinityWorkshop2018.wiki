@@ -40,4 +40,11 @@ Unpack it:
 Run the following command to launch a docker container:
 
     %  docker run --rm -v `pwd`:/home/training \
-          -v /data/resources/workshop_shared/shared:/home/training/shared_ro:ro  -v /data/user_spaces/user_02:/var/www/html  -v /data/resources/workshop_shared/js:/var/www/html/js:ro  -v /data/resources/workshop_shared/css:/var/www/html/css:ro  -p 10000:22 -p 8000:80 -p 9000:443  --name trinity_user  trinityctat/berlin2018
+          -v `pwd`/workshop_shared/shared:/home/training/shared_ro:ro \
+          -v `pwd`:/var/www/html \
+          -v `pwd`/workshop_shared/js:/var/www/html/js:ro \
+          -v `pwd`/workshop_shared/css:/var/www/html/css:ro \
+          -p 10000:22 -p 8000:80 -p 9000:443  --name trinity_user \
+          trinityctat/berlin2018
+
+
