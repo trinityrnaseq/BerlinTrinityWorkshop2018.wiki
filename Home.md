@@ -29,7 +29,8 @@
 |   Friday, June 15  | morning | Special Topics: Gene Set Enrichment Analysis and Inference in Biological Networks [-GSEA slides-](docs/9_Nicolas-Delhomme_Gene-Set-Enrichment-Analysis_Berlin2018.pdf) [-Network slides-](docs/10_Bastian-Schiffthaler_Networks_Berlin2018.pdf)|
 |   |   | Independent work on personal project data |
 |                    |  afternoon         | Continued independent work on personal project data |
-|                    |                    | [Participant presentations](participant_presentations)  |        
+|                    |                    | [Participant presentations](participant_presentations)  | 
+|                    |                    | [Running the Workshop Software via Docker Locally]                 
 
 # Suggested readings and resources:
 
