@@ -26,7 +26,7 @@
 |                    |  | [Trinotate and TrinotateWeb](trinotate) |
 |                    |   7pm         |  Dinner @ [Golgatha, Katzbachstraße, Berlin](https://www.google.com/maps/place/Golgatha/@52.4867036,13.3763856,17z/data=!3m1!4b1!4m5!3m4!1s0x47a850247c29c633:0x1c09cb14d10762b7!8m2!3d52.4867004!4d13.3785796) |
 |                    |           |                 |
-|   Friday, June 15  | morning | Special Topic: Inference in Biological Networks |
+|   Friday, June 15  | morning | Special Topics: Gene Set Enrichment Analysis and Inference in Biological Networks [-GSEA slides-](docs/9_Nicolas-Delhomme_Gene-Set-Enrichment-Analysis_Berlin2018.pdf) [-Network slides-](docs/10_Bastian-Schiffthaler_Networks_Berlin2018.pdf)|
 |   |   | Independent work on personal project data |
 |                    |  afternoon         | Continued independent work on personal project data |
 |                    |                    | [Participant presentations](participant_presentations)  |        
@@ -50,4 +50,3 @@ For those with mixed samples, please explore methods for [selecting or depleting
 
 "Get that linux feeling ... on windows"
   cygwin: <https://www.cygwin.com/>
-
