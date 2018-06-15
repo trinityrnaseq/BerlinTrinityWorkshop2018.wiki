@@ -96,4 +96,6 @@ If you want to directly ssh into your instance, instead of using the terminal/ss
 
 And now you should be able to do everything we did at the workshop from your own computer instead of using the cloud.
 
+## Exiting the Docker
 
+Simply cntrl-c  within the terminal that's running the docker instance. This will shut it down.
