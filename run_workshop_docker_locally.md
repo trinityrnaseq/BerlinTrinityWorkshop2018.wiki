@@ -1,5 +1,7 @@
 # Running the workshop docker locally
 
+Note, these instructions are for Mac users.  Windows users will need to adjust accordingly.
+
 ## Download and install Docker:
 
 You can get the docker software free here:
