@@ -30,7 +30,7 @@
 |   |   | Independent work on personal project data |
 |                    |  afternoon         | Continued independent work on personal project data |
 |                    |                    | [Participant presentations](participant_presentations)  | 
-|                    |                    | [Running the Workshop Software via Docker Locally]                 
+|                    |                    | [Running the Workshop Software via Docker Locally](run_workshop_docker_locally) |                 
 
 # Suggested readings and resources:
 
